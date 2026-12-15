@@ -1,6 +1,6 @@
 ---
 name: autopilot
-description: Unattended City Reels run for a scheduled task. Makes the next city's reel and posts it if approval is "auto", or leaves it ready for review. Use only from a scheduled task or when the user says "run autopilot".
+description: Unattended City Reels run for a scheduled task. Makes the next city's reel and posts it if approval is "auto", or leaves it ready for review. Runs from the OS schedule set by `reel.py schedule on`, or when the user says "run autopilot".
 ---
 
 # City Reels autopilot

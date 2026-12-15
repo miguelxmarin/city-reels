@@ -2,6 +2,11 @@
 
 Bump `version` in `.claude-plugin/plugin.json` on every change, or `claude plugin update` won't pick it up.
 
+## 1.1.0 (2026-12-15)
+- One-line installers (`install.ps1`, `install.sh`) for people starting from zero: install Claude Code if missing, download the kit as a zip (no Git: plugin installs from GitHub fail without it), install the plugin, start setup. Re-running = update. Tested on Windows with Git hidden.
+- Setup asks when to post (or "not yet") before scheduling anything.
+- Autopilot schedules itself: `reel.py schedule on|off|status` uses Task Scheduler (Windows) or launchd (Mac) to run `claude -p "/city-reels:autopilot"` in the background. The desktop-app step is gone; setup is two steps. Tested on Windows (daily, twice a day, weekdays, off).
+
 ## 1.0.2 (2026-12-15)
 - Bundled the original track (assets/song.mp3, 136 BPM, artist's written permission) as the default song: setup no longer asks about music.
 

@@ -9,6 +9,9 @@
   python reel.py edit <reel_dir> <City>       the full edit -> final/<slug>_short.mp4 + thumbnail + QA images
   python reel.py verify <video.mp4>           hard spec check (exit 1 on any FAIL)
   python reel.py strip <video.mp4> <out.jpg>  3x7 QA frame strip
+  python reel.py schedule on --times 09:00[,18:00] [--days mon,wed,fri]   autopilot via Task Scheduler / launchd
+  python reel.py schedule off | status
+  python reel.py run-autopilot                what the scheduler runs (headless claude -p, logged)
 
 Locked rules: never speed clips up; grid 55/39/54/52/39/51/51 = 341 frames at 30 fps;
 grade first, then the title on frames 0-29.
@@ -255,6 +258,115 @@ def sheet(reel_dir):
     print("wrote", d / "stills" / "sheet.jpg")
 
 
+# ---------------------------------------------------------------- autopilot schedule (OS scheduler, no desktop app needed)
+TASK = "CityReels Autopilot"
+PLIST = Path.home() / "Library" / "LaunchAgents" / "com.cityreels.autopilot.plist"
+DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+
+def find_claude():
+    c = shutil.which("claude")
+    if not c:
+        for p in (Path.home() / ".local" / "bin" / ("claude" + EXE), Path.home() / ".claude" / "local" / ("claude" + EXE)):
+            if p.exists():
+                c = str(p); break
+    if not c:
+        sys.exit("claude not found on PATH")
+    return c
+
+
+def run_autopilot():
+    """What the scheduler runs: one headless Claude Code run of the autopilot skill, logged."""
+    import datetime
+    c = cfg()
+    claude = c.get("claude") or find_claude()
+    log = HOME / "autopilot-run.log"
+    with open(log, "a", encoding="utf-8") as f:
+        f.write(f"\n=== {datetime.datetime.now().isoformat(timespec='seconds')} ===\n"); f.flush()
+        try:
+            r = subprocess.run([claude, "-p", "/city-reels:autopilot"], cwd=HOME, stdout=f, stderr=subprocess.STDOUT,
+                               timeout=3 * 3600)
+            f.write(f"exit {r.returncode}\n")
+        except subprocess.TimeoutExpired:
+            f.write("stopped after 3 h\n")
+
+
+def schedule(args):
+    """schedule on --times 09:00[,18:00] [--days mon,wed,fri] | schedule off | schedule status"""
+    sub = args[0] if args else "status"
+    opts = dict(zip(args[1::2], args[2::2]))
+    times = [t.strip() for t in opts.get("--times", "09:00").split(",")]
+    days = [d.strip().lower()[:3] for d in opts.get("--days", "").split(",") if d.strip()]
+    py = Path(sys.executable)
+    me = str(Path(__file__).resolve())
+    system = platform.system()
+
+    if sub == "on":
+        save_cfg(claude=find_claude(), schedule_times=times, schedule_days=days or "daily")
+    if system == "Windows":
+        pyw = py.with_name("pythonw.exe")  # no console window popping up
+        pyw = pyw if pyw.exists() else py
+        if sub == "on":
+            trig = []
+            for t in times:
+                h, m = map(int, t.split(":"))
+                at = f"(Get-Date -Hour {h} -Minute {m} -Second 0)"
+                if days:
+                    names = ",".join(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][DAYS.index(d)] for d in days)
+                    trig.append(f"New-ScheduledTaskTrigger -Weekly -DaysOfWeek {names} -At {at}")
+                else:
+                    trig.append(f"New-ScheduledTaskTrigger -Daily -At {at}")
+            q = lambda x: str(x).replace("'", "''")  # PowerShell single-quote escape
+            ps = (f"$a=New-ScheduledTaskAction -Execute '{q(pyw)}' -Argument '\"{q(me)}\" run-autopilot' -WorkingDirectory '{q(HOME)}';"
+                  f"$t=@({','.join('(' + x + ')' for x in trig)});"
+                  "$s=New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 3);"
+                  f"Register-ScheduledTask -TaskName '{TASK}' -Action $a -Trigger $t -Settings $s -Force | Out-Null")
+        elif sub == "off":
+            ps = f"Unregister-ScheduledTask -TaskName '{TASK}' -Confirm:$false"
+        else:
+            ps = (f"$t=Get-ScheduledTask -TaskName '{TASK}' -ErrorAction SilentlyContinue; if($t){{'on, next run: ' + ($t | Get-ScheduledTaskInfo).NextRunTime}} else {{'off'}}")
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True)
+        out = (r.stdout + r.stderr).strip()
+        if r.returncode and sub != "status":
+            sys.exit(out)
+        print(out or f"schedule {sub}: ok")
+    elif system == "Darwin":
+        uid = str(os.getuid())
+        if sub == "on":
+            ints = []
+            for t in times:
+                h, m = map(int, t.split(":"))
+                for d in (days or [None]):
+                    e = f"<dict><key>Hour</key><integer>{h}</integer><key>Minute</key><integer>{m}</integer>"
+                    if d:
+                        e += f"<key>Weekday</key><integer>{(DAYS.index(d) + 1) % 7}</integer>"
+                    ints.append(e + "</dict>")
+            PLIST.parent.mkdir(parents=True, exist_ok=True)
+            PLIST.write_text(f"""<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>com.cityreels.autopilot</string>
+<key>ProgramArguments</key><array><string>{py}</string><string>{me}</string><string>run-autopilot</string></array>
+<key>WorkingDirectory</key><string>{HOME}</string>
+<key>StartCalendarInterval</key><array>{''.join(ints)}</array>
+</dict></plist>
+""", encoding="utf-8")
+            subprocess.run(["launchctl", "bootout", f"gui/{uid}", str(PLIST)], capture_output=True)
+            r = subprocess.run(["launchctl", "bootstrap", f"gui/{uid}", str(PLIST)], capture_output=True, text=True)
+            if r.returncode:
+                sys.exit(r.stderr)
+            print("schedule on: ok (missed runs while asleep start when the Mac wakes)")
+        elif sub == "off":
+            subprocess.run(["launchctl", "bootout", f"gui/{uid}", str(PLIST)], capture_output=True)
+            PLIST.unlink(missing_ok=True)
+            print("schedule off: ok")
+        else:
+            r = subprocess.run(["launchctl", "print", f"gui/{uid}/com.cityreels.autopilot"], capture_output=True, text=True)
+            print("on" if r.returncode == 0 else "off", cfg().get("schedule_times"), cfg().get("schedule_days"))
+    else:
+        sys.exit("Linux: add a cron line:  0 9 * * * " + f'"{py}" "{me}" run-autopilot')
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     cmds = {
@@ -262,6 +374,7 @@ if __name__ == "__main__":
         "song-start": lambda: song_start(a[1]), "fetch": lambda: print(download(a[1], a[2])),
         "sheet": lambda: sheet(a[1]), "edit": lambda: edit(a[1], " ".join(a[2:])),
         "verify": lambda: verify(a[1]), "strip": lambda: strip(a[1], a[2]),
+        "schedule": lambda: schedule(a[1:]), "run-autopilot": lambda: run_autopilot(),
     }
     if not a or a[0] not in cmds:
         print(__doc__); sys.exit(0 if not a else 2)

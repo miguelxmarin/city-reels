@@ -2,35 +2,29 @@
 
 Retro-game "how [City] must feel like..." Reels, made and posted to your Instagram by Claude Code. Set it up once and a new reel goes out every day.
 
-## Setup (about 15 minutes, nothing to learn)
+## Setup: two steps, about 15 minutes, nothing to learn
 
-**You need:** a Claude Pro or Max plan · an Instagram **Business or Creator** account · $10 on RealisticAds.ai (one reel ≈ $2).
+**You need:** an Instagram **Business or Creator** account (a free switch in the Instagram app) and about $10 for AI video credit (one reel ≈ $2). Everything else gets set up for you.
 
-**1. Install Claude Code.** Open a terminal and paste one line:
+**1. Get Claude.** Sign up at [claude.ai](https://claude.ai) and choose the **Pro** plan. Claude Code comes with it.
 
-- Mac / Linux: `curl -fsSL https://claude.ai/install.sh | bash`
-- Windows (PowerShell): `irm https://claude.ai/install.ps1 | iex`
+**2. Paste one line.** Open a terminal (Mac: press Cmd+Space, type *Terminal*. Windows: press Start, type *PowerShell*), paste the line for your computer and press Enter:
 
-Then type `claude` and log in.
+- Mac: `curl -fsSL https://raw.githubusercontent.com/miguelxmarin/city-reels/main/install.sh | bash`
+- Windows: `irm https://raw.githubusercontent.com/miguelxmarin/city-reels/main/install.ps1 | iex`
 
-**2. Install City Reels.** Paste this in the same terminal:
+It installs Claude Code and City Reels (no Git or admin password needed), then opens Claude. Log in with your Claude account, and Claude walks you through the rest: three sign-in links (RealisticAds for the video credit, Composio for posting, Instagram), your first reel (shown to you before it posts), and when you want it to post. Then it schedules itself.
 
-```
-claude plugin marketplace add miguelxmarin/city-reels; claude plugin install city-reels@city-reels; claude "/city-reels:setup"
-```
-
-Works the same on Windows and Mac, no admin password. Claude installs everything else (Python, ffmpeg, the font) and walks you through three sign-ins: RealisticAds, Composio (free) and Instagram. Then it makes your first reel and asks you before posting it.
-
-**3. Turn on autopilot.** In the Claude desktop app: **Scheduled → New task**, choose the `CityReels` folder, prompt `/city-reels:autopilot`, daily. Done.
+Your computer needs to be on at the scheduled time; if it was asleep, the run starts when it wakes.
 
 ## Using it
 Just talk to Claude inside the `CityReels` folder:
 - "make a reel for Zermatt"
 - "post it" (when a reel is waiting for review)
-- "switch to automatic posting" · "pause autopilot" · "use a new song" · "add Bali to the list"
+- "switch to automatic posting" · "post twice a day" · "pause autopilot" · "use a new song" · "add Bali to the list"
 
 ## Updates
-`claude plugin update city-reels`. Your song, list, history and connections stay as they are.
+Paste the same line again. Your settings, list, history and connections stay as they are.
 
 ## What it does
 Researches the city (what's real this season), writes 7 shot prompts using rules learned from real posts, makes stills and image-to-video clips on RealisticAds.ai, edits them to a beat grid with a retro grade, checks every frame, and posts through Composio. It stops if a reel would go over your spend cap and never posts the same city twice.

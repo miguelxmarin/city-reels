@@ -1,6 +1,6 @@
 ---
 name: setup
-description: One-time City Reels setup. Installs ffmpeg/Python/fonts, connects RealisticAds.ai and Instagram (Composio), picks a city list, makes and posts the first test reel, then turns on autopilot. Use for "set up city reels", "install", "start".
+description: One-time City Reels setup. Installs ffmpeg/Python/fonts, connects RealisticAds.ai and Instagram (Composio), picks a city list, makes and posts the first test reel, then asks when to post and schedules itself. Use for "set up city reels", "install", "start".
 ---
 
 # City Reels setup
@@ -35,12 +35,13 @@ The plugin already adds the `realisticads` server. Call `get_balance`.
 ## 4. Song (nothing to do)
 The kit ships its own track (`../new-reel/assets/song.mp3`, 11.39 s, 136 BPM, used with the artist's written permission), and the edit is cut to its beats. Don't ask about music. Only if the user later wants their own: save it as `~/CityReels/song.mp3`, run `<PY> R song-start ~/CityReels/song.mp3`, and save `song` + `song_start` in config.
 
-## 5. Choices (one AskUserQuestion, 3 questions)
-- **Posting:** "Show me each reel before posting" (`ask`) or "Post automatically" (`auto`, recommended after the first few reels).
-- **How often:** once a day (recommended) · twice a day · 3 times a week.
+## 5. Choices (one AskUserQuestion with these 3 questions)
+First say in one line: "Autopilot runs on this computer, so it needs to be on (asleep is fine, it catches up when it wakes)."
+- **Autopilot: when should I post?** Every day at 9:00 (recommended) · Twice a day, 9:00 and 18:00 · 3 times a week (Mon, Wed, Fri at 9:00) · Not yet, I'll turn it on later. A custom time typed in "Other" is fine.
+- **Review:** "Show me each reel before it posts" (`ask`) or "Post automatically" (`auto`). The first reel always waits for a yes either way.
 - **Spend cap per reel:** $3 (recommended) · $5.
 Write `~/CityReels/cities.txt` with 30 luxury destinations, **alpine first** (alpine reels have performed best so far): e.g. Zermatt, St. Moritz, Courchevel, Verbier, Kitzbühel, Cortina d'Ampezzo, Gstaad, Aspen, Val d'Isère, Lech, then lakes, coasts and cities (Monaco, Lake Como, Capri, Dubai, Mykonos, Tulum…). The user can edit it any time.
-Add to `config.json` (the scripts already saved `ffmpeg`, `ffprobe`, `font`; merge, don't overwrite): `python`, `approval`, `max_usd_per_reel`, `frequency`, `posts_done: 0`.
+Add to `config.json` (the scripts already saved `ffmpeg`, `ffprobe`, `font`; merge, don't overwrite): `python`, `approval`, `max_usd_per_reel`, `posts_done: 0`.
 Create `history.json` as `[]`.
 
 ## 6. Permissions for unattended runs
@@ -53,7 +54,10 @@ Write `~/CityReels/.claude/settings.json`:
 ## 7. First reel
 Run the **new-reel** skill on the first city. It asks the user before this first post. When it's live, show the link.
 
-## 8. Autopilot (one click by the user)
-Tell the user, word for word for their frequency:
-"Last step. In the Claude desktop app: **Scheduled → New task**. Turn on **Only on this computer** and choose the **CityReels** folder. Prompt: `/city-reels:autopilot`. Repeat: **Daily, 9:00**. Save. Your computer needs to be on with the app open at that time; if it's asleep, Claude catches up when it wakes."
-Then: "You're done. A new reel goes out every day. To change anything, just tell me (another song, more alpine, pause)."
+## 8. Autopilot (only what the user chose in step 5)
+- Every day: `<PY> R schedule on --times 09:00` · Twice a day: `--times 09:00,18:00` · 3 times a week: `--times 09:00 --days mon,wed,fri` · a custom time: use it.
+- **Not yet:** schedule nothing. Say: "Whenever you want it, just tell me 'turn on autopilot'."
+
+This uses the computer's own scheduler (Task Scheduler on Windows, launchd on Mac). Each run starts Claude Code in the background with the **autopilot** skill and logs to `~/CityReels/autopilot-run.log`. Confirm with `<PY> R schedule status` and tell the user the next run time.
+Close with: "You're done. To change anything, just tell me: another time, more alpine, pause."
+Later requests: "turn on autopilot" / "post at 7 instead" → `schedule on` with the new times; "pause" / "stop autopilot" → `<PY> R schedule off`.
