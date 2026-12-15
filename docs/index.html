@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>City Reels setup</title>
-<meta name="claude:search" content="Post-purchase welcome and setup guide for City Reels, a Claude Code plugin that grows an Instagram account on autopilot by posting a retro-game city reel every day. Buyers watch a 90-second vertical setup video, check what they need and copy two install lines, with a short troubleshooting FAQ. Warm low-poly sunset over an alpine town, phone frame with the video slot, step cards with copy buttons and a short FAQ.">
+<meta name="claude:search" content="Post-purchase welcome and setup guide for City Reels, a Claude Code plugin that grows an Instagram account on autopilot by posting a retro-game city reel every day. Buyers watch a 1-minute vertical setup video, check what they need and copy two install lines, with a short troubleshooting FAQ. Warm low-poly sunset over an alpine town, phone frame with the setup video, step cards with copy buttons and a short FAQ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +138,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  <div class="hgrid">
   <div class="copy">
    <h1>You're in. Let's put your Instagram on autopilot.</h1>
-   <p class="lede">Watch the 90-second video, then follow the two steps below. In about 15 minutes your first reel is ready, and from tomorrow a new one posts itself every morning. Bookmark this page: it's your setup guide.</p>
+   <p class="lede">Watch the 1-minute video, then follow the two steps below. In about 15 minutes your first reel is ready, and from tomorrow a new one posts itself every morning. Bookmark this page: it's your setup guide.</p>
    <div class="btns">
     <a class="btn main" href="#video">Watch the setup video</a>
     <a class="btn alt" href="#install">Go to step 1</a>
@@ -147,14 +147,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="phone" id="video">
    <div class="notch"></div>
    <div class="screen">
-    <!-- VIDEO SLOT: replace this .slot div with
-         <video src="tutorial.mp4" controls playsinline poster="poster.jpg"></video>
-         and publish tutorial.mp4 next to this page (9:16, H.264). -->
-    <div class="slot">
-     <div class="play"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div>
-     <b>Setup video</b>
-     <span>90 seconds · coming soon</span>
-    </div>
+    <video src="tutorial.mp4" controls playsinline preload="metadata" poster="tutorial-poster.jpg"></video>
    </div>
   </div>
  </div>
