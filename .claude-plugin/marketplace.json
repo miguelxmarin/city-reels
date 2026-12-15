@@ -1,0 +1,11 @@
+{
+  "name": "city-reels",
+  "owner": { "name": "City Reels" },
+  "plugins": [
+    {
+      "name": "city-reels",
+      "source": "./",
+      "description": "From a city name to a posted Instagram Reel, then on autopilot."
+    }
+  ]
+}

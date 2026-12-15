@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "realisticads": {
+      "type": "http",
+      "url": "https://kie-bridge-pro.base44.app/api/mcp"
+    }
+  }
+}

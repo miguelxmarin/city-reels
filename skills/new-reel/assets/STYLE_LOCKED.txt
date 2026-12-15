@@ -1,0 +1,16 @@
+Screenshot from a modified early-2000s open-world game (GTA Vice City assets) rendered with a modern cinematic lighting and color-grading mod.
+
+OBJECTS AND TEXTURES (gritty, deliberately low-fidelity):
+- Low-polygon 3D models with flat angular panels and blocky silhouettes (cars, bikes, boats, furniture).
+- Low-resolution textures magnified with nearest-neighbor filtering, so visible square texel blocks and mosaic pixelation show on car bodies, stone walls, bushes, and cobblestone ground.
+- Stiff mannequin-like early-2000s NPC characters with simple faces, sunglasses, and rigid poses.
+- Coarse repeating tile pattern on the ground.
+
+LIGHTING AND ATMOSPHERE (the only polished part):
+- Warm directional sun or sunset, strong color grading, bloom on lamps and windows, painted sky gradient, soft atmospheric haze and river mist, richly detailed distant skyline.
+
+CAMERA: vertical 9:16, third-person game camera, landmark in the upper half, subjects in the lower half, chase cam directly behind vehicles. Motion blur only on the ground and water.
+
+CLEAN FRAME (no overlays): The image is a clean in-game render with NO game interface of any kind. No HUD, no minimap or radar, no health or armor bars, no money counter, no wanted stars, no weapon icon, no mission text, no subtitles, no button prompts, no game logo, no title text, no watermark, no borders, no letterboxing. No text anywhere in the image.
+
+NOT: photorealistic, smooth textures, high-poly, HD skin or fabric detail, film grain, depth of field, anime, cartoon, painterly, AI-smooth surfaces, expressive faces, GTA logo, HUD, minimap, radar, UI elements, on-screen text, watermark.

@@ -1,0 +1,20 @@
+# NOTE: reel.py rewrites the LUT path in the last line to its own copy of city_reels_grade.cube. The last line is the ffmpeg chain; the lines above document it.
+CapCut recreation (ffmpeg), applied in this order on full-range RGB (gbrp):
+1. Basic auto adjust 80%: normalize=strength=0.8:independence=0.4:smoothing=12
+   (gentle auto levels + partial white balance; strength 0.8 = 80% intensity).
+2. LUT 100% tetrahedral: /workspace/city-shorts/luts/city_reels_grade.cube
+3. Adjust: color temp -3 → colortemperature=6650K (slightly cooler, preserve lightness);
+   tint +2 → colorbalance green -0.02 (slightly magenta, preserve lightness);
+   saturation -6 → eq=saturation=0.94.
+4. Lightness: exposure -3 → RGB * 2^(-0.06)=0.9593 (±100 = ±2 EV);
+   contrast +12 → eq=contrast=1.12 (mild);
+   highlights -35 / shadows +18 → master tone curve (curves=m, pchip interpolation):
+   0.0000/0.0734 0.0625/0.1236 0.1250/0.1708 0.1875/0.2181 0.2500/0.2676 0.3125/0.3206 0.3750/0.3775 0.4375/0.4378 0.5000/0.5000 0.5625/0.5614 0.6250/0.6179 0.6875/0.6668 0.7500/0.7075 0.8125/0.7409 0.8750/0.7700 0.9375/0.7996 1.0000/0.8362
+   (highlights pulled down noticeably, peak 1.0→0.836; shadows lifted moderately, 0→0.073);
+   whites 0, blacks 0, brilliance 0 (omitted).
+5. Effects: fade +6 → colorlevels output black 0.03 (slight matte lift).
+   sharpen/clarity/vignette 0 (omitted).
+HSL / curves / color wheels: default. No mask.
+Title is burned AFTER this grade so it stays clean white.
+
+normalize=strength=0.8:independence=0.4:smoothing=12,lut3d=file=/workspace/city-shorts/luts/city_reels_grade.cube:interp=tetrahedral,colortemperature=temperature=6650:mix=1:pl=1,colorbalance=gs=-0.02:gm=-0.02:gh=-0.02:pl=true,eq=saturation=0.94,colorchannelmixer=rr=0.9593:gg=0.9593:bb=0.9593,eq=contrast=1.12,curves=m='0.0000/0.0734 0.0625/0.1236 0.1250/0.1708 0.1875/0.2181 0.2500/0.2676 0.3125/0.3206 0.3750/0.3775 0.4375/0.4378 0.5000/0.5000 0.5625/0.5614 0.6250/0.6179 0.6875/0.6668 0.7500/0.7075 0.8125/0.7409 0.8750/0.7700 0.9375/0.7996 1.0000/0.8362':interp=pchip,colorlevels=romin=0.03:gomin=0.03:bomin=0.03
