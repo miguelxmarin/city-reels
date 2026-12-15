@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Reels setup</title>
+<meta name="claude:search" content="Post-purchase welcome and setup guide for City Reels, a Claude Code plugin that grows an Instagram account on autopilot by posting a retro-game city reel every day. Buyers watch a 90-second vertical setup video, check what they need and copy two install lines, with a short troubleshooting FAQ. Warm low-poly sunset over an alpine town, phone frame with the video slot, step cards with copy buttons and a short FAQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7ee,#17131c);--ink:light-dark(#1d1726,#f6eee6);--soft:light-dark(#6b5d66,#b9aab3);
+--card:light-dark(#ffffff,#221c29);--line:light-dark(#efdccb,#3a2f3f);
+--coral:#ff5a36;--sea:light-dark(#0e6a73,#5cc7cf);--code:#1d1726}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+code,pre{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* hero */
+.hero{position:relative;color:#fff;background:linear-gradient(#ff8a5b,#ffb37a 55%,#ffd3a1);overflow:hidden;padding-bottom:0}
+.hero svg.scene{position:absolute;inset:auto 0 0 0;width:100%;height:clamp(200px,34vw,400px);}
+nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1180px;margin:0 auto 28px;font-weight:600}
+nav b{font-size:18px;color:#2a1424}
+nav a{text-decoration:none;color:#2a1424;background:#fff8;padding:8px 14px;border-radius:999px}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:end;max-width:1180px;margin:0 auto}
+.copy{padding-bottom:clamp(190px,33vw,410px);color:#2a1424;align-self:start;padding-top:clamp(8px,4vw,64px)}
+.copy p.lede{font-size:clamp(17px,1.6vw,19px);margin:18px 0 26px;max-width:34em;color:#3d2232}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font:600 16px Poppins,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.main{background:#2a1424;color:#fff}
+.btn.alt{background:#fff;color:#2a1424}
+.btn:focus-visible,.cp:focus-visible,.tab:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.proof{margin-top:22px;font-size:14px;color:#4a2b3c}
+
+/* phone */
+.phone{justify-self:center;width:min(300px,78vw);aspect-ratio:9/19;background:#120e16;border-radius:42px;padding:12px;box-shadow:0 30px 60px #3a102055;position:relative;margin-bottom:clamp(28px,4vw,56px)}
+.screen{width:100%;height:100%;border-radius:32px;overflow:hidden;background:linear-gradient(#24324a,#0f1522);position:relative;display:grid;place-items:center;text-align:center;color:#fff}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
+.slot{padding:24px}
+.play{width:72px;height:72px;border-radius:50%;background:var(--coral);display:grid;place-items:center;margin:0 auto 16px}
+.slot b{display:block;font-size:18px}
+.slot span{font-size:13px;color:#c9d3e6}
+.notch{position:absolute;top:20px;left:50%;translate:-50% 0;width:84px;height:22px;border-radius:12px;background:#120e16;z-index:2}
+
+/* gets */
+.gets{background:#2a1424;color:#fff4ea}
+.getgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.get{background:#3b2033;border-radius:18px;padding:24px}
+.get .big{font-size:clamp(30px,3.4vw,42px);font-weight:800;color:#ff8a5b;line-height:1;margin-bottom:12px}
+.get h3{margin-bottom:6px}
+.get p{color:#f1dcd2;font-size:15px}
+/* needs */
+.needs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.need{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.need h3{margin-bottom:6px}
+.need p{color:var(--soft);font-size:15px}
+.need .big{font-size:30px;font-weight:800;color:var(--coral);line-height:1;margin-bottom:10px}
+
+/* steps */
+.steps{display:grid;gap:18px;margin-top:28px}
+.step{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.num{width:56px;height:56px;border-radius:16px;background:var(--coral);color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center}
+.step p{color:var(--soft);margin:6px 0 14px}
+.cmd{display:flex;gap:10px;align-items:stretch;background:var(--code);color:#ffe9d6;border-radius:12px;padding:6px 6px 6px 16px}
+.cmd pre{margin:0;flex:1;align-self:center;overflow-x:auto;white-space:pre;padding:8px 0}
+.cp{flex:none;min-width:84px;min-height:44px;border:0;border-radius:9px;background:var(--coral);color:#fff;font:600 15px Poppins,sans-serif;cursor:pointer}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tab{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 15px Poppins,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.after{font-size:15px;color:var(--soft);margin-top:14px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.mini div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.mini b{display:block;font-size:15px}
+.mini span{font-size:14px;color:var(--soft)}
+@media(max-width:700px){.mini{grid-template-columns:minmax(0,1fr)}}
+
+/* flow */
+.flowband{background:#2a1424;color:#fff4ea}
+.flowband .sub{color:#e7c9bd;margin-top:10px;max-width:40em}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:30px;counter-reset:f}
+.flow div{background:#3b2033;border-radius:14px;padding:16px 14px;position:relative}
+.flow div b{display:block;color:#ff8a5b;font-size:15px;margin-bottom:4px}
+.flow div span{font-size:14px;color:#f1dcd2}
+
+/* talk + faq */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.says{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.say{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 16px;font-weight:500}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--coral);font-size:22px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);margin-top:8px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+@media(max-width:860px){
+ .hgrid{grid-template-columns:minmax(0,1fr)}
+ .copy{padding-bottom:8px;padding-top:0}
+ .phone{margin:0 auto 24px}
+ .needs,.getgrid{grid-template-columns:minmax(0,1fr)}
+ .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){.step{grid-template-columns:minmax(0,1fr)}.num{width:46px;height:46px;font-size:22px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <svg class="scene" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <circle cx="860" cy="170" r="70" fill="#fff1c9"/>
+  <polygon points="0,330 140,170 260,300 380,120 520,290 640,150 780,300 900,110 1040,280 1200,160 1200,500 0,500" fill="#e98a86"/>
+  <polygon points="380,120 430,200 400,215 350,170" fill="#fbe3dc"/><polygon points="900,110 950,190 915,205 865,160" fill="#fbe3dc"/>
+  <polygon points="640,150 680,215 650,225 610,190" fill="#fbe3dc"/>
+  <polygon points="0,380 180,240 330,360 470,230 640,370 820,250 980,360 1200,260 1200,500 0,500" fill="#b9667a"/>
+  <polygon points="470,230 520,290 480,300 430,265" fill="#e6b2b8"/><polygon points="820,250 870,310 830,318 780,285" fill="#e6b2b8"/>
+  <polygon points="0,430 1200,410 1200,500 0,500" fill="#f3efe9"/>
+  <g>
+   <rect x="120" y="380" width="90" height="60" fill="#7a3f36"/><polygon points="108,384 165,340 222,384" fill="#3a2230"/><rect x="150" y="402" width="20" height="16" fill="#ffd36e"/>
+   <rect x="250" y="392" width="70" height="48" fill="#8b4a3c"/><polygon points="240,396 285,360 330,396" fill="#3a2230"/><rect x="275" y="410" width="16" height="13" fill="#ffd36e"/>
+   <rect x="980" y="386" width="100" height="56" fill="#7a3f36"/><polygon points="968,390 1030,344 1092,390" fill="#3a2230"/><rect x="1018" y="406" width="22" height="16" fill="#ffd36e"/>
+   <polygon points="60,440 80,380 100,440" fill="#2f4a3f"/><polygon points="355,440 375,384 395,440" fill="#2f4a3f"/><polygon points="1120,440 1142,376 1164,440" fill="#2f4a3f"/><polygon points="920,442 938,394 956,442" fill="#2f4a3f"/>
+  </g>
+ </svg>
+ <nav><b>City Reels</b><a href="https://github.com/miguelxmarin/city-reels">GitHub</a></nav>
+ <div class="hgrid">
+  <div class="copy">
+   <h1>You're in. Let's put your Instagram on autopilot.</h1>
+   <p class="lede">Watch the 90-second video, then follow the two steps below. In about 15 minutes your first reel is ready, and from tomorrow a new one posts itself every morning. Bookmark this page: it's your setup guide.</p>
+   <div class="btns">
+    <a class="btn main" href="#video">Watch the setup video</a>
+    <a class="btn alt" href="#install">Go to step 1</a>
+   </div>
+  </div>
+  <div class="phone" id="video">
+   <div class="notch"></div>
+   <div class="screen">
+    <!-- VIDEO SLOT: replace this .slot div with
+         <video src="tutorial.mp4" controls playsinline poster="poster.jpg"></video>
+         and publish tutorial.mp4 next to this page (9:16, H.264). -->
+    <div class="slot">
+     <div class="play"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></div>
+     <b>Setup video</b>
+     <span>90 seconds · coming soon</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band gets">
+ <div class="wrap">
+  <h2>What you'll have in 15 minutes</h2>
+  <div class="getgrid">
+   <div class="get"><div class="big">Every day</div><h3>A reel posted, hands-free</h3><p>Posting every day is what grows an account, and the part nobody has time for. From tomorrow it happens while you sleep.</p></div>
+   <div class="get"><div class="big">61K views</div><h3>A format people share</h3><p>Luxury cities as a retro video game. Our best one, Cortina d'Ampezzo, reached about 61K views and 850 shares. Results vary by account.</p></div>
+   <div class="get"><div class="big">Real AI</div><h3>An AI that works for you</h3><p>Not a chatbot: an agent that researches, creates, edits, checks its own work and publishes. Once you've run this, you know how to put AI to work.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>What you need</h2>
+  <p style="color:var(--soft);margin-top:8px">Windows or Mac · no editing, no prompts to learn · about 15 minutes to set up</p>
+  <div class="needs">
+   <div class="need"><div class="big">Claude</div><h3>A Pro plan (or Max)</h3><p>New to Claude? Step 1 below covers it. Nothing else to install by hand.</p></div>
+   <div class="need"><div class="big">Instagram</div><h3>A Business or Creator account</h3><p>A free switch in the app: Settings → Account type and tools → Switch to professional account.</p></div>
+   <div class="need"><div class="big">$10</div><h3>Credit on RealisticAds.ai</h3><p>Pays for the AI stills and clips. One reel costs about $2. No subscription.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="install" style="padding-top:0">
+ <div class="wrap">
+  <h2>Your setup: two steps</h2>
+  <div class="steps">
+   <div class="step">
+    <div class="num">1</div>
+    <div>
+     <h3>Get Claude</h3>
+     <p>Sign up at <a href="https://claude.ai">claude.ai</a> and choose the <b>Pro</b> plan. Claude Code, the part that does the work, comes with it. Already have Pro or Max? Skip to step 2.</p>
+    </div>
+   </div>
+   <div class="step">
+    <div class="num">2</div>
+    <div>
+     <h3>Paste one line</h3>
+     <p>Open a terminal: on a Mac press Cmd+Space and type <b>Terminal</b>; on Windows press Start and type <b>PowerShell</b>. Paste the line for your computer and press Enter.</p>
+     <div class="tabs" role="tablist">
+      <button class="tab" id="t-mac" role="tab" aria-selected="true" data-os="mac">Mac</button>
+      <button class="tab" id="t-win" role="tab" aria-selected="false" data-os="win">Windows</button>
+     </div>
+     <div class="cmd"><pre id="c1">curl -fsSL https://raw.githubusercontent.com/miguelxmarin/city-reels/main/install.sh | bash</pre><button class="cp" id="b1" data-for="c1">Copy</button></div>
+     <p class="after">It installs everything (no admin password) and opens Claude. Log in with your Claude account, then Claude walks you through the rest:</p>
+     <div class="mini">
+      <div><b>3 sign-ins</b><span>RealisticAds (video credit), Composio (posting, free) and your Instagram</span></div>
+      <div><b>Your first reel</b><span>Shown to you before anything is posted</span></div>
+      <div><b>When to post</b><span>You pick the schedule, Claude sets it up</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band flowband">
+ <div class="wrap">
+  <h2>What happens every morning</h2>
+  <p class="sub">The next city on your list goes through the same checks every time, and nothing is posted twice.</p>
+  <div class="flow">
+   <div><b>Research</b><span>What's real there this season, with sources</span></div>
+   <div><b>7 shots</b><span>Opener, vehicle POV, four activities, night finale</span></div>
+   <div><b>Stills + clips</b><span>Generated on RealisticAds.ai</span></div>
+   <div><b>Edit</b><span>Cut to the beat, graded, titled, 11 seconds</span></div>
+   <div><b>Frame check</b><span>Warped people or stray text get redone</span></div>
+   <div><b>Posted</b><span>Straight to your Instagram feed</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap two">
+  <div>
+   <h2>Change it by talking to it</h2>
+   <p style="color:var(--soft);margin-top:10px">Open Claude Code in your CityReels folder and say what you want.</p>
+   <div class="says">
+    <div class="say">Make one for Zermatt</div>
+    <div class="say">More ski towns, fewer beaches</div>
+    <div class="say">Show me each reel before it posts</div>
+    <div class="say">Pause autopilot for a week</div>
+   </div>
+  </div>
+  <div>
+   <h2>Questions</h2>
+   <div style="margin-top:12px">
+    <details><summary>Does it work on Windows and Mac?</summary><p>Yes. Setup installs Python and ffmpeg into your CityReels folder without an admin password, on both.</p></details>
+    <details><summary>How much does it cost to run?</summary><p>About $2 per reel in RealisticAds credit. You set a cap per reel during setup and it stops before going over it. Composio's free plan covers posting.</p></details>
+    <details><summary>Can I approve reels before they post?</summary><p>Yes. The first reel always waits for you. After that you choose: review each one, or let it post automatically.</p></details>
+    <details><summary>What about music?</summary><p>A track is included, used with the artist's written permission, and every edit is cut to its beat. You can swap in your own any time.</p></details>
+    <details><summary>Does my computer need to be on?</summary><p>Yes, with the Claude app open at the scheduled time. If it was asleep, it catches up when it wakes.</p></details>
+    <details><summary>Something went wrong during setup</summary><p>Paste the same line from step 2 again. It's safe to repeat: it skips what's already done and picks up where it stopped. You can also just describe the problem to Claude in plain words.</p></details>
+    <details><summary>How do I get updates?</summary><p>Paste the same line from step 2 again. Your settings, song, city list and history stay as they are.</p></details>
+    <details><summary>Can I change the schedule later?</summary><p>Yes. Open Claude in your CityReels folder and say it: "post at 7 instead", "twice a day", "pause autopilot".</p></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+ <div class="wrap"><span>City Reels · a Claude Code plugin</span><a href="https://github.com/miguelxmarin/city-reels">github.com/miguelxmarin/city-reels</a></div>
+</footer>
+
+<script>
+{
+ const cmds={mac:'curl -fsSL https://raw.githubusercontent.com/miguelxmarin/city-reels/main/install.sh | bash',win:'irm https://raw.githubusercontent.com/miguelxmarin/city-reels/main/install.ps1 | iex'};
+ const c1=document.getElementById('c1');
+ for(const t of document.querySelectorAll('.tab')){
+  t.addEventListener('click',()=>{
+   for(const o of document.querySelectorAll('.tab'))o.setAttribute('aria-selected',String(o===t));
+   c1.textContent=cmds[t.dataset.os];
+  });
+ }
+ if(/Win/i.test(navigator.platform||navigator.userAgent))document.getElementById('t-win').click();
+ for(const b of document.querySelectorAll('.cp')){
+  b.addEventListener('click',async()=>{
+   const pre=document.getElementById(b.dataset.for);
+   try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied';}
+   catch(e){const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C';}
+   setTimeout(()=>{b.textContent='Copy'},1800);
+  });
+ }
+}
+</script>
+</body>
+</html>
